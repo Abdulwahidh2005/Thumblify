@@ -153,11 +153,14 @@ const MyGeneration = () => {
                     />
 
                     <Link
-                      target="_blank"
-                      to={`/preview?thumbnail_url=${thumb.image_url}&title=${thumb._id}`}
-                    >
-                      <ArrowUpRightIcon className="size-6 rounded bg-black/50 p-1 text-white hover:bg-pink-600 transition" />
-                    </Link>
+                    target="_blank"
+                    to={`/preview?thumbnail_url=${encodeURIComponent(
+                      thumb.image_url || ""
+                    )}&title=${encodeURIComponent(thumb.title)}`}
+                  >
+                    <ArrowUpRightIcon className="size-6 rounded bg-black/50 p-1 text-white hover:bg-pink-600 transition" />
+                  </Link>
+
                   </div>
                 </div>
               );

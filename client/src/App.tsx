@@ -8,8 +8,17 @@ import Generate from "./pages/Generate";
 import MyGeneration from "./pages/MyGeneration";
 import YtPreview from "./pages/YtPreview";
 import Login from "./components/Login";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 export default function App() {
+
+    const {pathname} = useLocation();
+
+    useEffect(()=> {
+        window.scrollTo(0,0);
+    },[pathname]);
+
     return (
         <>
             <LenisScroll />
@@ -19,7 +28,7 @@ export default function App() {
                 <Route path="/generate" element={<Generate />} />
                 <Route path="/generate/:id" element={<Generate />} />
                 <Route path="/my-generation" element={<MyGeneration />} />
-                <Route path="/yt-preview" element={<YtPreview />} />
+                <Route path="/preview" element={<YtPreview />} />
                 <Route path="/login" element={<Login />} />
             </Routes>
             <Footer />
