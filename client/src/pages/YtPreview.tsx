@@ -1,9 +1,21 @@
-import React from 'react'
+import { useSearchParams } from "react-router-dom";
+import { yt_html } from "../assets";
 
 const YtPreview = () => {
-  return (
-    <div>YtPreview</div>
-  )
-}
+  const [searchParams] = useSearchParams();
 
-export default YtPreview
+  const thumbnail_url = searchParams.get("thumbnail_url");
+  const title = searchParams.get("title");
+
+  const new_html = yt_html
+    .replace("%%THUMBNAIL_URL%%", thumbnail_url!)
+    .replace("%%TITLE%%", title!);
+
+  return (
+    <div className="fixed inset-0 ">
+
+    </div>
+  );
+};
+
+export default YtPreview;
