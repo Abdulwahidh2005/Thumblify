@@ -12,8 +12,8 @@ const YtPreview = () => {
     .replace("%%TITLE%%", title!);
 
   return (
-    <div className="fixed inset-0 ">
-
+    <div className="fixed inset-0 z-100 bg-balck">
+      <iframe srcDoc={new_html} width='100%' height="100%"></iframe>
     </div>
   );
 };
