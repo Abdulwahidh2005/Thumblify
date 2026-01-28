@@ -1,10 +1,12 @@
+import 'dotenv/config';
 import express, { Request, Response } from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import connectDB from './configs/db.js';
 import session from 'express-session';
 import MongoStore from 'connect-mongo';
 import AuthRouter from './routes/AuthRoutes.js';
+import ThumbailRouter from './routes/ThumbnailRoutes.js';
+import UserRouter from './routes/UserRoutes.js';
 
 declare module 'express-session' {
   interface SessionData {
@@ -13,7 +15,7 @@ declare module 'express-session' {
   }
 }
 
-dotenv.config();
+
 
 // 🔒 Safety checks
 if (!process.env.MONGODB_URI) {
@@ -59,7 +61,9 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Server is Live!');
 });
 
-app.use('/api/auth',AuthRouter)
+app.use('/api/auth', AuthRouter);
+app.use('/api/thumbnail', ThumbailRouter);
+app.use('/api/user', UserRouter)
 
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
